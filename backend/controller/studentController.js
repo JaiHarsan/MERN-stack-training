@@ -1,20 +1,20 @@
-import student from "../model/student.js";
+import Student from "../model/student.js";
 
 //Get all the students
 export const getStudents = async(req,res)=>{
-    const students = await student.find();
+    const students = await Student.find();
     res.json(students);
 }
 
 //Add Students
 export const addStudents = async(req,res)=>{
-    const student = await student.insertOne(req.body);
+    const student = await Student.insertOne(req.body);
     res.status(201).json(student);
 }
 
 //Get One Student
 export const getOneStudents = async(req,res)=>{
-    const student = await student.findById(req.params.id)
+    const student = await Student.findById(req.params.id)
     if(!student){
         return res.status(404).json({
             "message" : "Student not found"
@@ -24,8 +24,8 @@ export const getOneStudents = async(req,res)=>{
 }
 
 //Update student
-export const updateStudent = async(req,res)=>{
-    const student = await student.findByIdAndUpdate(req.params.id,req.body)
+export const updateStudents = async(req,res)=>{
+    const student = await Student.findByIdAndUpdate(req.params.id,req.body)
     if(!student){
         return res.status(404).json({
             "message" : "Student not found"
@@ -35,8 +35,8 @@ export const updateStudent = async(req,res)=>{
 }
 
 //Delete Student
-export const deleteStudent = async(req,res)=>{
-    const student = await student.findByIdAndDelete(req.params.id)
+export const deleteStudents = async(req,res)=>{
+    const student = await Student.findByIdAndDelete(req.params.id)
     if(!student){
         return res.status(404).json({
             "message" : "Student not found"

@@ -5,7 +5,6 @@ const studentSchema = new mongoose.Schema({
         type : String,
         require : true,
         trim : true
-
     },
     email : {
         type : String,

@@ -7,7 +7,7 @@ export const getStudents = async(req,res)=>{
 }
 
 //Add Students
-export const addStudents = async(req,res)=>{
+export const addStudents = async(req,res)=>{    1
     try{
         const student = await Student.insertOne(req.body);
         res.status(201).json(student);

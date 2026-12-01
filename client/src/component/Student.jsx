@@ -1,4 +1,4 @@
-import React from 'react'
+
 import axios from 'axios'
 import React,{useState , useEffect} from 'react'
 import {
@@ -6,7 +6,7 @@ import {
     addStudents,
     updateStudents,
     deleteStudents
-} from "../service/StudentApi";
+} from "../services/StudentApi";
 
 function Student(){
   const[students,setStudents] = useState([]);
@@ -35,6 +35,84 @@ function Student(){
   },[]);
 
   //Handle input changes
+  const handleChange = (e) =>{
+    setFormData({
+      ...formData,
+      [e.target.name] : e.target.value
+    })
+  }
+
+  //POST
+  //PUT
+  const handleSubmit = async (e) =>{
+    e.preventDefault();
+
+    try{
+      const studentData = {
+        ...formData,
+        age : Number(formData.age)
+      }
+      if(editId){
+        await updateStudents(editId,studentData)
+        alert("Student updated successfully")
+      }
+      else{
+        await addStudents(studentData)
+        alert("Student added successfully")
+      }
+
+      setFormData({
+        name : "",
+        email : "",
+        department : "",
+        age : ""
+      })
+
+      setEditId(null)
+      fetchStudents()
+    }
+    catch(error){
+      console.log(error)
+      alert(error.response?.data?.message || "Something went wrong")
+    }
+  }
+
+  //Cancel Edit
+  const handleCancel = () =>{
+    setEditId(null)
+
+    setFormData({
+      name : "",
+      email : "",
+      department : "",
+      age : ""
+    })
+  }
+
+  //Edit Student
+  const handleEdit = (student)=>{
+    setFormData({
+      name : student.name,
+      email : student.email,
+      department : student.department,
+      age : student.age
+    })
+    setEditId(student._id)
+  }
+
+  //Delete Student
+  const handleDelete = async (id)=>{
+    try{
+      await deleteStudents(id)
+      alert("Student deleted Successfully")
+      fetchStudents();
+    }
+    catch(error){
+      console.log(error)
+      alert("Error Deleting student")
+    }
+  }
+
 
   return(
     <div style={{padding : "30px"}}>
@@ -51,16 +129,92 @@ function Student(){
             placeholder = "Enter Name"
             value = {formData.name}
             onChange = {handleChange}
-            required          
+            required
           />
-          
+
+          <br></br>
+
+          <input
+            type = "email"
+            name = "email"
+            placeholder = "Enter Email"
+            value = {formData.email}
+            onChange = {handleChange}
+            required
+          />
+
+          <br></br>
+
+          <input
+            type = "text"
+            name = "department"
+            placeholder = "Enter department"
+            value = {formData.department}
+            onChange = {handleChange}
+            required
+          />
+
+          <br></br>
+
+          <input
+            type = "number"
+            name = "age"
+            placeholder = "Enter age"
+            value = {formData.age}
+            onChange = {handleChange}
+            min = "18"
+            max = "50"
+            required
+          />
+
+          <br></br>
+
+          <button type = "submit">
+            {editId ? "Update Student" : "Add Student"}
+          </button>
+
+          {editId && (
+            <button type="button" onClick = {handleCancel}>
+                Cancel
+            </button>
+          )}
+
       </form>
+
+      <hr/>
+      <h2>Student List</h2>
+
+      <table border="1" cellPadding="10">
+          <thead>
+            <tr>
+              <td>Name</td>
+              <td>Email</td>
+              <td>Department</td>
+              <td>Age</td>
+              <td>Action</td>
+            </tr>
+          </thead>
+          <tbody>
+            {students.map((student) =>{
+              <tr key={student._id}>
+                <td>{student.name}</td>
+                <td>{student.email}</td>
+                <td>{student.department}</td>
+                <td>{student.age}</td>
+                <td>
+                  <button onClick={()=> handleEdit(student)}>Edit</button>
+                  <button onClick={()=> handleDelete(student._id)}>Delete</button>
+                </td>
+              </tr>
+            })}
+          </tbody>
+      </table>
     </div>
   )
 
 }
 
-
+export default Student
 
 
 
@@ -172,4 +326,3 @@ function Student(){
 
 
 
-// export default Student

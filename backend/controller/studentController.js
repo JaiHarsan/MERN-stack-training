@@ -8,30 +8,45 @@ export const getStudents = async(req,res)=>{
 
 //Add Students
 export const addStudents = async(req,res)=>{
-    const student = await Student.insertOne(req.body);
-    res.status(201).json(student);
+    try{
+        const student = await Student.insertOne(req.body);
+        res.status(201).json(student);
+    }
+    catch(error){
+        res.status(400).json({ message : error.message})
+    }
 }
 
 //Get One Student
 export const getOneStudents = async(req,res)=>{
-    const student = await Student.findById(req.params.id)
-    if(!student){
-        return res.status(404).json({
-            "message" : "Student not found"
-        })
+    try{
+        const student = await Student.findById(req.params.id)
+        if(!student){
+            return res.status(404).json({
+                "message" : "Student not found"
+            })
+        }
+        res.status(201).json(student);
     }
-    res.status(201).json(student);
+    catch(error){
+        res.status(500).json({ message : error.message})
+    }
 }
 
 //Update student
 export const updateStudents = async(req,res)=>{
-    const student = await Student.findByIdAndUpdate(req.params.id,req.body)
-    if(!student){
-        return res.status(404).json({
-            "message" : "Student not found"
-        })
+    try{
+        const student = await Student.findByIdAndUpdate(req.params.id,req.body,{ new : true , runValidator : true})
+        if(!student){
+            return res.status(404).json({
+                "message" : "Student not found"
+            })
+        }
+        res.status(201).json(student)
     }
-    res.status(201).json(student)
+    catch(error){
+        res.status(400).json({ message : error.message })
+    }
 }
 
 //Delete Student

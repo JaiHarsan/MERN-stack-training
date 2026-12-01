@@ -2,16 +2,21 @@ import express from "express";
 import helmet from "helmet";
 import errorHandler from "./middleware/errorHandler.js";
 import studentRouter from "./route/studentRouter.js"
+import cors from "cors";
 const app = express();
+
+app.use(cors({
+    origin : "https://localhost:5173"
+}))
 
 //send the response in json format   and read json data from request body
 app.use(express.json());
 //Adding security header
 app.use(helmet());
 
-app.get("/api/student",studentRouter);
+app.use("/api/students",studentRouter);
 //simple api route
-app.get("/api/students",(req,res)=>{
+app.get("/api/student",(req,res)=>{
     res.json({
         "message":"student api routes"
     })

@@ -8,12 +8,14 @@ function validateSchema(req,res,next){
             "message" : "Invalid Input"
         })
     }
-    if(name.trim == "" || email.trim == "" || department.trim == "" ||
+    if(name.trim() === "" || email.trim() === "" || department.trim() === "" ||
         age < 18 || age > 60){
             return res.json({
                 "message" : "Invalid Input"
             })
-        }
+    }
+    next()
+
 }
 
 export default validateSchema

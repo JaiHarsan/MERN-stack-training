@@ -23,6 +23,14 @@ const studentSchema = new mongoose.Schema({
         require : true,
         min : 18,
         max : 60,
+    },
+    imageUrl : {
+        type : String,
+        default : ""
+    },
+    imagePublicId : {
+        type : String,
+        default : ""
     }
 })
 

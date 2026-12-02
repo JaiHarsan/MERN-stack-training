@@ -1,4 +1,7 @@
+import upload from "../middleware/upload.js";
 import Student from "../model/student.js";
+import uploadToCloudinary from "../utils/uploadToCloudinary.js";
+import cloudinary from "../config/cloudinary.js";
 
 //Get all the students
 export const getStudents = async(req,res)=>{
@@ -7,13 +10,38 @@ export const getStudents = async(req,res)=>{
 }
 
 //Add Students
+//To store the file url in mongoDB
 export const addStudents = async(req,res)=>{    1
     try{
-        const student = await Student.insertOne(req.body);
-        res.status(201).json(student);
+        let imageUrl = "";
+        let imagePublicId = "";
+
+        if(req.file){
+            const res = await uploadToCloudinary(req.file.buffer);
+            imageUrl = res.secure_url;
+            imagePublicId = res.public_id;
+        }
+        const student = await Student.create({
+            name : req.body.name,
+            email : req.body.email,
+            department : req.body.department,
+            age : req.body.age,
+            imageUrl : imageUrl,
+            imagePublicId : imagePublicId
+        })
+        if(!student){
+            return result.status(400).json({
+                message : "Failed to create student"
+            })
+        }
+        else{
+            return result.status(201).json({
+                message : "Student created successfully"
+            })
+        }
     }
     catch(error){
-        res.status(400).json({ message : error.message})
+        result.status(500).json({ message : error.message})
     }
 }
 
@@ -61,3 +89,4 @@ export const deleteStudents = async(req,res)=>{
         "message" : "Deleted successfully"
     })
 }
+

@@ -1,21 +1,42 @@
-//to validate the data
+// To validate the data
 
-function validateSchema(req,res,next){
-    const {name,email,department,age}  = req.body
-    if(typeof name !== "string" || typeof email !== "string" ||
-    typeof department !== "string" || typeof age !== "number"){
-        return res.json({
-            "message" : "Invalid Input"
-        })
-    }
-    if(name.trim() === "" || email.trim() === "" || department.trim() === "" ||
-        age < 18 || age > 60){
-            return res.json({
-                "message" : "Invalid Input"
-            })
-    }
-    next()
+function validateSchema(req, res, next) {
 
+    const { name, email, department, age } = req.body;
+
+    const studentAge = Number(age);
+
+    // Check data types and required fields
+    if (
+        typeof name !== "string" ||
+        typeof email !== "string" ||
+        typeof department !== "string" ||
+        age === undefined ||
+        age === ""
+    ) {
+        return res.status(400).json({
+            message: "Invalid Input"
+        });
+    }
+
+    // Check values
+    if (
+        name.trim() === "" ||
+        email.trim() === "" ||
+        department.trim() === "" ||
+        !Number.isInteger(studentAge) ||
+        studentAge < 18 ||
+        studentAge > 60
+    ) {
+        return res.status(400).json({
+            message: "Invalid Input"
+        });
+    }
+
+    // Convert age into number
+    req.body.age = studentAge;
+
+    next();
 }
 
-export default validateSchema
+export default validateSchema;

@@ -14,6 +14,7 @@ import Student from './component/Student'
 import Settings from './component/Settings'
 import Crash from './component/Crash'
 // import ErrorBoundary from './component/ErrorBoundary'
+import Register from './pages/Registration'
 
 const App = () => {
 
@@ -30,6 +31,7 @@ const App = () => {
             <Route path="/settings" element={<Settings/>}/>
             <Route path="/crash" element={<Crash/>}/>
             <Route path="/login" element={<Login/>}/>
+            <Route path="/register" element={<Register/>}/>
             
           </Routes>
           

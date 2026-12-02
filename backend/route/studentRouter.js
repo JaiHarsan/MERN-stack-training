@@ -9,6 +9,8 @@ import upload from "../middleware/upload.js";
 import validateSchema from "../middleware/validateSchema.js";
 import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 import cloudinary from "../config/cloudinary.js";
+import  registrationStudent  from "../controller/studentController.js";
+
 
 const router = express.Router();
 router.get("/",getStudents);
@@ -24,6 +26,7 @@ router.post("/upload",upload.single("file"),(req,res)=>{
                 return res.status(200).json({ message : "File uploaded successfully", file : req.file})
         }
 })
+router.post("/register",registerStudent)
 
 
 export default router;

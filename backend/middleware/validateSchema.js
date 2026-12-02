@@ -1,6 +1,9 @@
 // To validate the data
 
 function validateSchema(req, res, next) {
+    
+    console.log("BODY:", req.body);
+    console.log("FILE:", req.file);
 
     const { name, email, department, age } = req.body;
 

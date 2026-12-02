@@ -1,6 +1,5 @@
 import { Readable } from "stream";
 import cloudinary from "../config/cloudinary.js";
-import upload from "../middleware/upload.js";
 
 export const uploadToCloudinary = (buffer)=>{
     return new Promise((resolve,reject) =>{

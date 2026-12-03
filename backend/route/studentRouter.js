@@ -7,11 +7,14 @@ import {
     updateStudents,
     deleteStudents,
     getOneStudents,
-    registrationStudent
+    registrationStudent,
+    loginStudent
 } from "../controller/studentController.js";
 
 import upload from "../middleware/upload.js";
 import validateSchema from "../middleware/validateSchema.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+import { getProfile } from "../controller/studentController.js";
 
 const router = express.Router();
 
@@ -26,11 +29,9 @@ router.post(
 
 router.post("/register", registrationStudent);
 
-router.get("/:id", getOneStudents);
+router.post("/login",loginStudent);
 
-router.put("/:id", validateSchema, updateStudents);
-
-router.delete("/:id", deleteStudents);
+router.get("/profile", authMiddleware , getProfile)
 
 router.post("/upload", upload.single("file"), (req, res) => {
     if (!req.file) {
@@ -44,6 +45,14 @@ router.post("/upload", upload.single("file"), (req, res) => {
         file: req.file
     });
 });
+
+router.get("/:id", getOneStudents);
+
+router.put("/:id", validateSchema, updateStudents);
+
+router.delete("/:id", deleteStudents);
+
+
 
 export default router;
 

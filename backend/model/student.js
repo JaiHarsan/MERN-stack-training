@@ -24,15 +24,15 @@ const studentSchema = new mongoose.Schema({
         min : 18,
         max : 60,
     },
-    // password :{
-    //     type : String,
-    //     required : true
-    // },
-    // role : {
-    //     type : String,
-    //     enum : ["admin" , "student"],
-    //     default : "student"
-    // },
+    password :{
+        type : String,
+        required : true
+    },
+    role : {
+        type : String,
+        enum : ["admin" , "student"],
+        default : "student"
+    },
     imageUrl : {
         type : String,
         default : ""

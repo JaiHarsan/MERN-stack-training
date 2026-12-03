@@ -15,10 +15,10 @@ export const addStudents = async (student)=>{
 }
 
 //PUT - Update students
-export const updateStudents = async (id,student)=>{
-    const response = await axios.post(`${API_URL}/${id}`,student);
+export const updateStudents = async (id, student) => {
+    const response = await axios.put(`${API_URL}/${id}`, student);
     return response.data;
-}
+};
 
 //DELETE - Delete Students
 export const deleteStudents = async (id)=>{
@@ -27,7 +27,22 @@ export const deleteStudents = async (id)=>{
 }
 
 //Register Student
-export const registerStudent = async (student)=>{
-    const response = await axios.post('${API_URL}/register',student);
+// Register Student
+export const registerStudent = async (student) => {
+    const response = await axios.post(
+        `${API_URL}/register`,
+        student
+    );
+
     return response.data;
-}
+};
+
+//Login Student
+export const loginStudent = async (student) => {
+    const response = await axios.post(
+        `${API_URL}/login`,
+        student
+    );
+
+    return response.data;
+};

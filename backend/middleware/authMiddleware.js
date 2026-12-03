@@ -1,6 +1,6 @@
 // authentication middleware checks whether the user has a valid JWT token
 
-import { JsonWebTokenError } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 
 const authMiddleware = (req,res,next) => {
 

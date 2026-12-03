@@ -2,7 +2,7 @@
 import Student from "../model/student.js";
 import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 import bcrypt from "bcryptjs";
-import { JsonWebTokenError } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 
 // Get all students
 export const getStudents = async (req, res) => {
@@ -158,26 +158,32 @@ export const registrationStudent = async (req, res) => {
 };
 
 //login Student 
+
 export const loginStudent = async (req, res) => {
     try {
+
+        // 1. Get email and password
         const { email, password } = req.body;
 
+        // 2. Validate input
         if (!email || !password) {
             return res.status(400).json({
                 message: "Email and password are required"
             });
         }
 
-        // Find student using email
-        const student = await Student.findOne({ email });
+        // 3. Find student in MongoDB
+        const student = await Student.findOne({
+            email: email.toLowerCase().trim()
+        });
 
         if (!student) {
-            return res.status(404).json({
-                message: "Student not found"
+            return res.status(401).json({
+                message: "Invalid email or password"
             });
         }
 
-        // Compare entered password with hashed password
+        // 4. Compare password with hashed password
         const isMatch = await bcrypt.compare(
             password,
             student.password
@@ -189,25 +195,29 @@ export const loginStudent = async (req, res) => {
             });
         }
 
-        //Create JWT tokens
+        // 5. Generate JWT token
         const token = jwt.sign(
-            {id : student_id},
-            {name : student.name}.
+            {
+                id: student._id,
+                name: student.name,
+                role : student.role
+            },
             process.env.JWT_SECRET,
-            {expiresIn : "1d"}
-        )
+            {
+                expiresIn: "1d"
+            }
+        );
 
-        //Store token in httpOnly cookie
-        res.cookie("token",token,{
-            httpOnly : true,
-            secure : process.env.NODE_ENV === "production",
-            sameSite : "lax",
-            maxAge : 24 * 60 * 60 * 1000
-        })
+        // 6. Store JWT in HTTP-only cookie
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000,
+            path: "/"
+        });
 
-
-
-
+        // 7. Send success response
         return res.status(200).json({
             message: "Login successful",
             student: {
@@ -217,15 +227,18 @@ export const loginStudent = async (req, res) => {
                 department: student.department,
                 role: student.role
             }
-            
         });
 
     } catch (error) {
+
+        console.error("Login Error:", error);
+
         return res.status(500).json({
-            message: error.message
+            message: "Internal server error"
         });
     }
 };
+
 
 //Get student profile
 export const getProfile = async(req,res) => {

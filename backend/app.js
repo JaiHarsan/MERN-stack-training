@@ -3,6 +3,7 @@ import helmet from "helmet";
 import errorHandler from "./middleware/errorHandler.js";
 import studentRouter from "./route/studentRouter.js"
 import cookieParser from "cookie-parser";
+import aiRouter from "./route/aiRouter.js";
 import cors from "cors";
 const app = express();
 
@@ -19,7 +20,9 @@ app.use(cookieParser());
 //Adding security header
 app.use(helmet());
 
+app.use("/ask", aiRouter);
 app.use("/api/students",studentRouter);
+
 //simple api route
 app.get("/api/student",(req,res)=>{
     res.json({
@@ -31,6 +34,8 @@ app.get("/api/student",(req,res)=>{
 app.get("/api/test",(req,res,next)=>{
     next(new Error("demo error"))
 })
+
+
 
 app.use(errorHandler)
 export default app;

@@ -3,11 +3,14 @@ import Student from "../model/student.js";
 import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import logger from "../utils/logger.js";
 
 // Get all students
 export const getStudents = async (req, res) => {
     try {
         const students = await Student.find();
+        //Audit log
+        logger.info("All students fetched")
         res.json(students);
     } catch (error) {
         res.status(500).json({ message: error.message });
@@ -37,6 +40,10 @@ export const addStudents = async (req, res) => {
             imagePublicId: imagePublicId
         });
 
+        logger.info("Student added" , {
+            studentId : student._id
+        })
+
         if (!student) {
             return res.status(400).json({
                 message: "Failed to create student"
@@ -48,6 +55,10 @@ export const addStudents = async (req, res) => {
             data: student
         });
     } catch (error) {
+        logger.error("Error adding student",{
+            error : error.message,
+            email : req.body.email
+        })
         return res.status(500).json({
             message: error.message
         });
@@ -87,6 +98,10 @@ export const updateStudents = async (req, res) => {
                 message: "Student not found"
             });
         }
+        //Audit log
+        logger.info("Student Updated" , {
+            studentId : student._id
+        })
 
         return res.status(200).json(student);
     } catch (error) {
@@ -106,6 +121,10 @@ export const deleteStudents = async (req, res) => {
                 message: "Student not found"
             });
         }
+        //Audit log
+        logger.info("Student deleted" , {
+            studentId : student._id
+        })
 
         return res.status(200).json({
             message: "Deleted successfully"
@@ -141,8 +160,13 @@ export const registrationStudent = async (req, res) => {
             department,
             age,
             password: hashedPassword,
-            role: "admin"
+            role: "student"
         });
+
+        //Audit log
+        logger.info("Student Registered" , {
+            studentId : student._id
+        })
 
         return res.status(201).json({
             message: "Registration successful",
@@ -195,6 +219,12 @@ export const loginStudent = async (req, res) => {
                 message: "Invalid email or password"
             });
         }
+
+        //Record successful login
+        logger.info("Student logged in " , {
+            studentId : student._id,
+            email : student.email
+        })
 
         // 5. Generate JWT token
         const token = jwt.sign(

@@ -1,11 +1,12 @@
-import React from 'react'
+import React from "react";
 
 export const Footer = () => {
   return (
-    <div className="bg-gray-800 p-4 text-center text-white">
-      Student Management System - 2026
-    </div>
-  )
-}
+    <footer className="bg-white border-t border-slate-200 px-4 sm:px-6 py-4 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>EduPulse &mdash; Student Management System &copy; 2026</span>
+      <span>MERN Stack Platform</span>
+    </footer>
+  );
+};
 
-export default Footer
+export default Footer;

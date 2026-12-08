@@ -7,12 +7,16 @@ async function connectDB(){
 
         console.log("MongoDB Atlas connected successfully")
     }
-    catch(error){
-        console.log("Database connection failed")
-        console.log(error.message)
-
-        process.exit(1);
+    catch (error) {
+        console.log("Database connection failed");
+        throw error;
     }
+    // catch(error){
+    //     console.log("Database connection failed")
+    //     console.log(error.message)
+
+    //     process.exit(1);
+    // }
 }
 
 export default connectDB

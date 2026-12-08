@@ -19,7 +19,7 @@ import roleMiddleware from "../middleware/roleMiddleware.js";
 
 const router = express.Router();
 
-router.get("/", getStudents);
+// router.get("/", getStudents);
 
 // router.post(
 //     "/",
@@ -28,36 +28,40 @@ router.get("/", getStudents);
 //     addStudents
 // );
 
-router.post("/",authMiddleware,roleMiddleware("admin"),addStudents)
+router.post("/",addStudents);
 
-router.get("/",authMiddleware,roleMiddleware("admin","student"),getStudents)
+router.get("/",getStudents);
 
-router.put("/",authMiddleware,roleMiddleware("admin"),updateStudents)
+// // router.post("/",authMiddleware,roleMiddleware("admin"),addStudents)
 
-router.delete("/",authMiddleware,roleMiddleware("admin"),deleteStudents)
+// // router.get("/",authMiddleware,roleMiddleware("admin","student"),getStudents)
 
-router.post("/register", registrationStudent);
+// // router.put("/",authMiddleware,roleMiddleware("admin"),updateStudents)
 
-router.post("/login",loginStudent);
+// // router.delete("/",authMiddleware,roleMiddleware("admin"),deleteStudents)
 
-router.get("/profile", authMiddleware , getProfile)
+// router.post("/register", registrationStudent);
 
-router.post("/upload", upload.single("file"), (req, res) => {
-    if (!req.file) {
-        return res.status(400).json({
-            message: "No file uploaded"
-        });
-    }
+// router.post("/login",loginStudent);
 
-    return res.status(200).json({
-        message: "File uploaded successfully",
-        file: req.file
-    });
-});
+// router.get("/profile", authMiddleware , getProfile)
+
+// router.post("/upload", upload.single("file"), (req, res) => {
+//     if (!req.file) {
+//         return res.status(400).json({
+//             message: "No file uploaded"
+//         });
+//     }
+
+//     return res.status(200).json({
+//         message: "File uploaded successfully",
+//         file: req.file
+//     });
+// });
 
 router.get("/:id", getOneStudents);
 
-router.put("/:id", validateSchema, updateStudents);
+router.put("/:id", updateStudents);
 
 router.delete("/:id", deleteStudents);
 

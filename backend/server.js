@@ -19,11 +19,8 @@
     
     const io = new Server(server, {                     //io => server object
         cors: {
-            origin: [
-                "http://localhost:5173",
-                "http://localhost:5174"
-            ],
-            methods: ["GET", "POST"],
+            origin: process.env.CLIENT_URL,
+            // methods: ["GET", "POST"],
             credentials: true
         }
     });
@@ -47,7 +44,7 @@
     async function startServer(){
         await connectDB()
 
-        server.listen(PORT,()=>{
+        server.listen(PORT,"0.0.0.0",()=>{
             console.log(`Server running on Port ${PORT}`)
         });
 

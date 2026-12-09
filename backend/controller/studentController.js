@@ -241,9 +241,9 @@ export const loginStudent = async (req, res) => {
 
         // 6. Store JWT in HTTP-only cookie
         res.cookie("token", token, {
-            httpOnly: true,
-            secure: false,
-            sameSite: "lax",
+            httpOnly: true,       //don't change by using javascript
+            secure: true,
+            sameSite: "none",
             maxAge: 24 * 60 * 60 * 1000,
             path: "/"
         });

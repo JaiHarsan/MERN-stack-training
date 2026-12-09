@@ -10,10 +10,7 @@ import cors from "cors";
 const app = express();
 
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "http://localhost:5174"
-    ],
+    origin: process.env.CLIENT_URL,
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
@@ -43,6 +40,13 @@ app.get("/api/student", (req, res) => {
 app.get("/api/test", (req, res, next) => {
     next(new Error("demo error"));
 });
+
+app.get("/health",(req,res) => {
+    res.status(200).json({
+        success : true,
+        message : "Backend is running"
+    })
+})
 
 // Error Handler
 app.use(errorHandler);

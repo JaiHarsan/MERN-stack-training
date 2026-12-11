@@ -1,8 +1,14 @@
 import mongoose, { mongo } from "mongoose";
 
 export const connectTestDB = async () => {
-    await mongoose.connect(
-        "mongodb://localhost:27017/SMS"
+    const mongoURI = process.env.MONGODB_URI;
+
+    if(!mongoURI){
+        throw new Error("MONGO_URI is missing")
+    }
+    await mongoose.connect(mongoURI,{
+        serverSelectionTimeoutMS : 10000
+    }
     )
     console.log("Test database connected")
 }
@@ -15,4 +21,7 @@ export const closeTestDB = async () => {
     await mongoose.disconnect();
     console.log("Test database disconnected")
 }
+
+
+ 
 

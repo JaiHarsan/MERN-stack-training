@@ -1,3 +1,9 @@
+
+import dns from "node:dns";
+
+// Fix Node.js DNS resolution for MongoDB Atlas
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 import mongoose from "mongoose";
 
 // Connect to MongoDB test database

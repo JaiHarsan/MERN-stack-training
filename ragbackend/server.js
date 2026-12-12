@@ -1,30 +1,54 @@
 
 import "dotenv/config";
 
-import dns from "node:dns";
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
-
 import express from "express";
 import cors from "cors";
+
 import connectDB from "./config/db.js";
 import documentRoutes from "./routes/documentRoutes.js";
 
 const app = express();
 
-app.use(cors({
-    origin: "http://localhost:5173"
-}));
+// Allow local development and deployed Vercel frontend
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL
+].filter(Boolean);
 
+// CORS configuration
+app.use(
+    cors({
+        origin: allowedOrigins,
+        methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        credentials: true
+    })
+);
+
+// Middleware
 app.use(express.json());
 
+// API routes
 app.use("/api/documents", documentRoutes);
 
+// Health check route
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "RAG Backend is running!"
+    });
+});
+
+// Render dynamically assigns the PORT
 const PORT = process.env.PORT || 5000;
 
-connectDB().then(() => {
-    app.listen(PORT, () => {
-        console.log(`server running on ${PORT}`);
+// Connect MongoDB and start server
+connectDB()
+    .then(() => {
+        app.listen(PORT, () => {
+            console.log(`RAG Backend running on port ${PORT}`);
+        });
+    })
+    .catch((error) => {
+        console.error("Server startup failed:", error.message);
+        process.exit(1);
     });
-}).catch((error) => {
-    console.error("Server startup failed:", error.message);
-});

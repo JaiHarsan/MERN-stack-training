@@ -1,24 +1,23 @@
 import multer from "multer";
 
-//Stores PDF temporarily in memory
+// Store PDF temporarily in memory
 const storage = multer.memoryStorage();
 
-//Accept only PDF files
+// Accept only PDF files
 const upload = multer({
-    storage,
+  storage,
 
-    limits : {
-        fileSize : 5 * 1024 * 1024
-    },
+  limits: {
+    fileSize: 5 * 1024 * 1024
+  },
 
-    fileFilter : (req,file,cb) => {
-        if(file.mimetype === "application/pdf"){
-            cb(null,true)
-        }
-        else{
-            cb(new Error("Only PDF files allowed"))
-        }
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype === "application/pdf") {
+      cb(null, true);
+    } else {
+      cb(new Error("Only PDF files allowed"));
     }
-})
+  }
+});
 
 export default upload;

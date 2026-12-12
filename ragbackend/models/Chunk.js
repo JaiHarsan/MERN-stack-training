@@ -1,27 +1,24 @@
-import mongoose, { mongo } from "mongoose";
-
+import mongoose from "mongoose";
 const chunkSchema = new mongoose.Schema({
-    documentId : {
-        type : mongoose.Schema.Types.ObjectId,
-        ref : "Document",
-        required : true
-    },
-    userId : {
-        type : String,
-        required : true
-    },
-    text : {
-        type : String,
-        required : true
-    },
-    embedding : {
-        type : [Number],
-        required : true
-    }
-});
-
+  documentId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Document",
+    required: true
+  },
+  userId: {
+    type: String,
+    required: true
+  },
+  text: {
+    type: String,
+    required: true
+  },
+ embedding: {
+    type: [Number],
+    required: true
+  }});
 export default mongoose.model(
-    "Chunk",
-    chunkSchema,
-    "documentchunks"
-)
+  "Chunk",
+  chunkSchema,
+  "documentchunks"
+);

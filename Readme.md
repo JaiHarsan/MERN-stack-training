@@ -1,43 +1,49 @@
 # 🎓 Student Management System | MERN Stack + RAG AI
 
-### Manage Students. Understand Documents. Get Intelligent Answers.
+**Manage Students. Understand Documents. Get Intelligent Answers.**
 
 A full-stack Student Management System built using the MERN stack and enhanced with **Retrieval-Augmented Generation (RAG)** to enable intelligent, document-based question answering using Google Gemini.
 
-<p align="center">
-  ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-  ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-  ![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-  ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-  ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-</p>
+---
 
-<p align="center">
-  ![Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
-  ![RAG](https://img.shields.io/badge/RAG-AI%20Architecture-blue?style=for-the-badge)
-  ![Vercel](https://img.shields.io/badge/Frontend-Vercel-black?style=for-the-badge&logo=vercel)
-  ![Render](https://img.shields.io/badge/Backend-Render-purple?style=for-the-badge)
-</p>
+## 🛠️ Tech Stack
+
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+
+![Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![RAG](https://img.shields.io/badge/RAG-AI_Architecture-blue?style=for-the-badge)
+![Vercel](https://img.shields.io/badge/Frontend-Vercel-black?style=for-the-badge&logo=vercel)
+![Render](https://img.shields.io/badge/Backend-Render-purple?style=for-the-badge&logo=render)
 
 ---
 
 ## 🌟 Overview
 
-The **Student Management System** is a full-stack web application designed to simplify student information management through a modern and responsive interface.
+The Student Management System is a full-stack web application designed to simplify student information management through a modern and responsive interface.
 
-The project goes beyond traditional CRUD operations by introducing an additional **Retrieval-Augmented Generation (RAG) AI module**.
+The project goes beyond traditional CRUD operations by introducing an independent **RAG-based AI module**.
 
-The RAG module allows users to upload PDF documents, extract their content, generate embeddings, and ask questions based on the uploaded information using Google Gemini.
+The AI module allows users to:
 
-Instead of relying only on a language model's general knowledge, the RAG workflow retrieves relevant information from uploaded documents and provides it as context for AI-generated answers.
+- Upload PDF documents.
+- Extract text from uploaded documents.
+- Generate numerical embeddings using Google Gemini.
+- Retrieve relevant information from documents.
+- Ask questions and receive context-aware AI-generated answers.
 
-### 💡 What Makes This Project Special?
+Instead of relying entirely on a language model's general knowledge, the RAG workflow retrieves relevant information from uploaded documents and provides it as context for generating answers.
+
+## 💡 Key Highlights
 
 - Full-stack student management application.
 - REST API-based student operations.
 - Separate RAG frontend and backend.
 - PDF document processing and text extraction.
-- Text embedding generation using Google Gemini.
+- Embedding generation using Google Gemini.
 - Document-based AI question answering.
 - MongoDB Atlas integration.
 - Independent frontend and backend deployments.
@@ -89,41 +95,32 @@ Instead of relying only on a language model's general knowledge, the RAG workflo
 
 ## 🧠 Understanding RAG Architecture
 
-**RAG stands for Retrieval-Augmented Generation.**
-
-It combines information retrieval with Large Language Model generation.
+**RAG (Retrieval-Augmented Generation)** combines information retrieval with Large Language Model generation.
 
 Instead of asking an AI model to answer using only its pre-trained knowledge, RAG retrieves relevant information from external documents and supplies that information as context.
 
 ### 🔄 RAG Workflow
 
-```mermaid
-flowchart TD
-    A["Upload PDF Document"] --> B["Extract PDF Text"]
-    B --> C["Process Document Content"]
-    C --> D["Generate Embeddings"]
-    D --> E["Store Document Data and Embeddings"]
-
-    F["User Question"] --> G["Generate Query Embedding"]
-    G --> H["Retrieve Relevant Context"]
-
-    E --> H
-    H --> I["Provide Context to Gemini"]
-    I --> J["Generate AI Answer"]
-    J --> K["Display Answer to User"]
-```
-
-### Step-by-Step Explanation
-
 1. **Document Upload:** The user uploads a PDF through the RAG frontend.
 2. **Text Extraction:** The backend extracts readable text from the PDF.
 3. **Text Processing:** The extracted content is prepared for embedding generation.
 4. **Embedding Generation:** Gemini converts text into numerical vector representations.
-5. **Storage:** Document information and embeddings are stored through the RAG application's data layer.
+5. **Storage:** Document information and embeddings are stored through the application's data layer.
 6. **User Query:** The user asks a question related to the uploaded document.
 7. **Retrieval:** The system identifies relevant document context for the question.
 8. **AI Generation:** The retrieved context is provided to Gemini.
 9. **Response:** The generated answer is returned to the frontend.
+
+### RAG Architecture
+
+The project uses four independent application components:
+
+| Component | Responsibility |
+|---|---|
+| Main Frontend | Student management interface |
+| Main Backend | Student management REST APIs |
+| RAG Frontend | Document upload and AI interaction |
+| RAG Backend | PDF processing, embeddings and RAG APIs |
 
 ---
 
@@ -137,7 +134,7 @@ flowchart TD
 | ODM | Mongoose |
 | AI Integration | Google Gemini API |
 | Embeddings | Gemini Embedding Models |
-| Document Processing | PDF parsing |
+| Document Processing | PDF Parsing |
 | File Upload | Multer |
 | Environment Configuration | dotenv |
 | API Communication | REST APIs |
@@ -147,9 +144,7 @@ flowchart TD
 
 ---
 
-## 🏗️ Project Architecture
-
-The project is organized into four applications:
+## 🏗️ Project Structure
 
 ```text
 Student-Management-System/
@@ -168,14 +163,14 @@ Student-Management-System/
 
 ### Application Responsibilities
 
-| Application | Responsibility |
+| Directory | Description |
 |---|---|
-| `client` | Student Management user interface |
+| `client` | Student management user interface |
 | `server` | Student management REST APIs |
 | `ragfrontend` | Document upload and AI interaction interface |
-| `ragbackend` | PDF processing, embeddings and RAG APIs |
+| `ragbackend` | PDF processing, embedding generation and RAG APIs |
 
-The separate RAG application keeps the AI functionality organized independently from the main student management application.
+The separate RAG application keeps AI functionality organized independently from the main student management application.
 
 ---
 
@@ -185,10 +180,12 @@ Follow these instructions to run the project locally.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/)
+Make sure you have installed:
+
+- Node.js
 - npm
-- [MongoDB Atlas](https://www.mongodb.com/atlas/)
-- [Google AI Studio](https://aistudio.google.com/) API key
+- MongoDB Atlas account
+- Google AI Studio API key
 - Git
 
 ### 1. Clone the Repository
@@ -253,7 +250,7 @@ cd ragbackend
 npm install
 ```
 
-Create a `.env` file inside `ragbackend`.
+Create a `.env` file inside the `ragbackend` directory.
 
 ```env
 PORT=5001
@@ -288,7 +285,7 @@ Start the frontend:
 npm run dev
 ```
 
-> **Note:** The port numbers and environment variable names are example configurations. Verify them against your actual source code and package scripts before running the application.
+> **Note:** Port numbers and environment variable names are example configurations. Verify them against your actual source code and package scripts before running the application.
 
 ---
 
@@ -296,34 +293,28 @@ npm run dev
 
 The main Student Management System is deployed using Vercel and Render.
 
-| Component | Hosting Platform | URL |
+| Component | Hosting Platform | Deployment |
 |---|---|---|
 | Main Frontend | Vercel | [Open Application](https://mern-stack-training.vercel.app/) |
-| Main Backend | Render | [Backend Service](https://mern-backend-cnh9.onrender.com/) |
+| Main Backend | Render | Backend Service |
 | Database | MongoDB Atlas | Cloud Database |
 | RAG Frontend | Vercel | Add deployment URL |
 | RAG Backend | Render | Add deployment URL |
 
 ### Deployment Architecture
 
-```mermaid
-flowchart TD
-    U["Users"] --> MF["Vercel - Main Frontend"]
-    U --> RF["Vercel - RAG Frontend"]
-
-    MF --> MB["Render - Main Backend"]
-    RF --> RB["Render - RAG Backend"]
-
-    MB --> DB[("MongoDB Atlas")]
-    RB --> DB
-    RB --> AI["Google Gemini API"]
-```
+- **Vercel:** Hosts the React frontend applications.
+- **Render:** Hosts the Express backend services.
+- **MongoDB Atlas:** Provides cloud database storage.
+- **Google Gemini:** Handles embedding generation and AI-powered responses.
 
 ---
 
 ## 🔐 Environment Variables & Security
 
 Never expose sensitive credentials in your GitHub repository.
+
+Follow these security practices:
 
 - Keep `.env` files private.
 - Never commit Gemini API keys.
@@ -332,7 +323,7 @@ Never expose sensitive credentials in your GitHub repository.
 - Validate uploaded files on the backend.
 - Use environment variables for production configuration.
 
-Recommended `.gitignore` entries:
+### Recommended `.gitignore`
 
 ```gitignore
 node_modules/
@@ -344,11 +335,11 @@ coverage/
 uploads/
 ```
 
-
+---
 
 ## 🛣️ Future Enhancements
 
-Potential improvements:
+Potential improvements include:
 
 - Advanced semantic search.
 - Improved document chunking strategies.
@@ -423,10 +414,8 @@ Add a `LICENSE` file to define how this project may be used, modified, and distr
 
 ---
 
-<p align="center">
-  <strong>Built with ❤️ using MERN Stack and Generative AI.</strong>
-  <br/>
-  <em>From managing student records to retrieving knowledge intelligently.</em>
-  <br/><br/>
-  ⭐ If you find this project interesting, consider giving the repository a star!
-</p>
+**Built with ❤️ using the MERN Stack and Generative AI.**
+
+*From managing student records to retrieving knowledge intelligently.*
+
+⭐ If you find this project interesting, consider giving the repository a star!
